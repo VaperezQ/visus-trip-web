@@ -31,7 +31,7 @@
                 formulario todavía no envía datos.
             </p>
 
-            <form action="#" method="post" class="formulario tarjeta">
+            <form action="#" method="post" class="formulario tarjeta" id="formulario-alertas" novalidate>
 
                 <!-- Datos personales -->
                 <fieldset class="grupo">
@@ -46,6 +46,7 @@
                             placeholder="Ej.: Ana Martínez"
                             required
                         >
+                        <p class="mensaje-error" id="error-nombre"></p>
                     </div>
 
                     <div class="campo">
@@ -57,6 +58,7 @@
                             placeholder="ana@correo.com"
                             required
                         >
+                        <p class="mensaje-error" id="error-correo"></p>
                     </div>
                 </fieldset>
 
@@ -135,6 +137,10 @@
                 </p>
 
             </form>
+
+            <!-- Confirmación que aparece al enviar sin errores (Cristian) -->
+            <div id="confirmacion" class="confirmacion tarjeta" role="status" hidden>
+            </div>
         </section>
     </main>
 
