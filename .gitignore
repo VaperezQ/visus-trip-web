@@ -1,0 +1,4 @@
+# Dependencias y compilados que nunca se suben
+node_modules/
+dist/
+.vite/
