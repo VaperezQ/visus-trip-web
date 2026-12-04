@@ -40,7 +40,39 @@ function limpiarError(campo) {
 /* ---------------------------------------------------------
    Turno 4 - Edinson: Filtro de búsqueda de destinos
    --------------------------------------------------------- */
-// (Edinson pega aquí su código)
+function iniciarBuscador() {
+  const buscador = document.getElementById("buscar-destino");
+  const lista = document.getElementById("lista-destinos");
+  const contador = document.getElementById("contador-destinos");
+  const sinResultados = document.getElementById("sin-resultados");
+
+  if (!buscador || !lista || !contador || !sinResultados) {
+    return;
+  }
+
+  const destinos = lista.querySelectorAll("li");
+
+  function filtrarDestinos() {
+    const busqueda = normalizarTexto(buscador.value);
+    let visibles = 0;
+
+    destinos.forEach(function (destino) {
+      const coincide = normalizarTexto(destino.textContent).includes(busqueda);
+      destino.hidden = !coincide;
+      if (coincide) {
+        visibles++;
+      }
+    });
+
+    contador.textContent = visibles === 1
+      ? "1 destino encontrado"
+      : visibles + " destinos encontrados";
+    sinResultados.hidden = visibles !== 0;
+  }
+
+  buscador.addEventListener("input", filtrarDestinos);
+  filtrarDestinos();
+}
 
 /* ---------------------------------------------------------
    Arranque
