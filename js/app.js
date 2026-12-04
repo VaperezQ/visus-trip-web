@@ -40,7 +40,49 @@ function limpiarError(campo) {
 /* ---------------------------------------------------------
    Turno 4 - Edinson: Filtro de búsqueda de destinos
    --------------------------------------------------------- */
-// (Edinson pega aquí su código)
+// Muestra solo los destinos que contienen el texto buscado.
+// Devuelve cuántos destinos quedaron visibles.
+function filtrarDestinos(texto, elementos) {
+  const busqueda = normalizarTexto(texto);
+  let visibles = 0;
+
+  elementos.forEach(function (elemento) {
+    const coincide = normalizarTexto(elemento.textContent).includes(busqueda);
+    elemento.hidden = !coincide;
+    if (coincide) {
+      visibles++;
+    }
+  });
+
+  return visibles;
+}
+
+// Escribe cuántos destinos se están mostrando.
+function actualizarContador(contador, visibles, total) {
+  contador.textContent = "Mostrando " + visibles + " de " + total + " destinos";
+}
+
+// Conecta el buscador con la lista de index.html
+function iniciarBuscador() {
+  const buscador = document.getElementById("buscar-destino");
+  const lista = document.getElementById("lista-destinos");
+  const contador = document.getElementById("contador-destinos");
+  const sinResultados = document.getElementById("sin-resultados");
+
+  if (!buscador || !lista || !contador || !sinResultados) {
+    return; // estamos en otra página
+  }
+
+  const destinos = lista.querySelectorAll("li");
+
+  actualizarContador(contador, destinos.length, destinos.length);
+
+  buscador.addEventListener("input", function () {
+    const visibles = filtrarDestinos(buscador.value, destinos);
+    actualizarContador(contador, visibles, destinos.length);
+    sinResultados.hidden = visibles > 0;
+  });
+}
 
 /* ---------------------------------------------------------
    Arranque
