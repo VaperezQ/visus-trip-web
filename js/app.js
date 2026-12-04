@@ -35,7 +35,92 @@ function limpiarError(campo) {
 /* ---------------------------------------------------------
    Turno 3 - Cristian: Validación del formulario
    --------------------------------------------------------- */
-// (Cristian pega aquí su código)
+// Revisa que el correo tenga la forma nombre@dominio.ext
+function esCorreoValido(correo) {
+  const patron = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  return patron.test(correo.trim());
+}
+
+// Revisa que un campo obligatorio no esté vacío.
+function validarObligatorio(campo, nombreCampo) {
+  if (campo.value.trim() === "") {
+    mostrarError(campo, "El campo " + nombreCampo + " es obligatorio.");
+    return false;
+  }
+  limpiarError(campo);
+  return true;
+}
+
+// Revisa el campo de correo: que no esté vacío y que tenga buen formato.
+function validarCorreo(campo) {
+  if (!validarObligatorio(campo, "correo electrónico")) {
+    return false;
+  }
+  if (!esCorreoValido(campo.value)) {
+    mostrarError(campo, "Escribe un correo válido, por ejemplo ana@correo.com.");
+    return false;
+  }
+  limpiarError(campo);
+  return true;
+}
+
+// Muestra el resumen de la alerta en lugar del formulario.
+// Usa textContent (no innerHTML) para que nadie pueda meter código en la página.
+function mostrarConfirmacion(contenedor, nombre, destino) {
+  const textoDestino = destino.trim() === "" ? "cualquier destino" : destino.trim();
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = "¡Gracias, " + nombre.trim() + "!";
+
+  const mensaje = document.createElement("p");
+  mensaje.textContent = "Registramos tu interés en ofertas para " + textoDestino + ".";
+
+  const nota = document.createElement("p");
+  nota.className = "nota";
+  nota.textContent = "Es una demostración: no se guardan datos ni se envían correos.";
+
+  contenedor.replaceChildren(titulo, mensaje, nota);
+  contenedor.hidden = false;
+}
+
+// Conecta la validación con el formulario de registro.html
+function iniciarFormulario() {
+  const formulario = document.getElementById("formulario-alertas");
+  if (!formulario) {
+    return; // estamos en otra página
+  }
+
+  const campoNombre = document.getElementById("nombre");
+  const campoCorreo = document.getElementById("correo");
+  const confirmacion = document.getElementById("confirmacion");
+
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault(); // evita que la página se recargue
+
+    const nombreOk = validarObligatorio(campoNombre, "nombre");
+    const correoOk = validarCorreo(campoCorreo);
+
+    if (nombreOk && correoOk) {
+      formulario.hidden = true;
+      mostrarConfirmacion(confirmacion, campoNombre.value,
+        document.getElementById("destino").value);
+    } else {
+      // Lleva el cursor al primer campo con error (ayuda con el teclado).
+      const primerError = formulario.querySelector(".campo-invalido");
+      if (primerError) {
+        primerError.focus();
+      }
+    }
+  });
+
+  // Quita el error en cuanto el usuario corrige el campo.
+  campoNombre.addEventListener("input", function () {
+    limpiarError(campoNombre);
+  });
+  campoCorreo.addEventListener("input", function () {
+    limpiarError(campoCorreo);
+  });
+}
 
 /* ---------------------------------------------------------
    Turno 4 - Edinson: Filtro de búsqueda de destinos
