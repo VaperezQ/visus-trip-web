@@ -343,3 +343,57 @@ input[type="radio"] {
 .lista-destinos li:hover {
   transform: translateY(-4px);
 }
+
+/* ======================================
+   FASE 2 · LÍA · Estilos de JavaScript
+====================================== */
+
+/* Mensajes de error del formulario */
+.mensaje-error {
+    color: #B42318;
+    font-size: 0.9rem;
+    margin: 6px 0 0;
+    min-height: 1.2em;
+}
+
+.campo-invalido {
+    border-color: #B42318;
+    background-color: #FEF3F2;
+}
+
+/* Confirmación al enviar */
+.confirmacion {
+    border-left: 6px solid var(--mango);
+    margin-top: 24px;
+}
+
+.confirmacion h2 {
+    margin-top: 0;
+}
+
+/* Buscador de destinos */
+.buscador {
+    max-width: 420px;
+    margin-bottom: 20px;
+}
+
+.buscador input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contador {
+    color: var(--gris);
+    font-size: 0.9rem;
+    margin: 6px 0 0;
+}
+
+.sin-resultados {
+    color: var(--azul-oscuro);
+    font-weight: bold;
+}
+
+/* Lo que JavaScript oculta no debe verse aunque tenga display: grid o flex */
+[hidden] {
+    display: none !important;
+}
