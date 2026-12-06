@@ -66,11 +66,33 @@
     <section id="destinos" class="destinos">
         <h2>Destinos populares</h2>
 
-        <ol class="lista-destinos">
+        <!-- Buscador de destinos (Juan prepara el HTML, Edinson le da vida) -->
+        <div class="buscador">
+            <label for="buscar-destino">Buscar destino</label>
+            <input
+                type="search"
+                id="buscar-destino"
+                placeholder="Ej.: Madrid"
+                autocomplete="off"
+            >
+            <p id="contador-destinos" class="contador" aria-live="polite"></p>
+        </div>
+
+        <ol class="lista-destinos" id="lista-destinos">
             <li>Punta Cana, República Dominicana.</li>
             <li>Nueva York, Estados Unidos.</li>
             <li>Madrid, España.</li>
+            <li>Cancún, México.</li>
+            <li>Medellín, Colombia.</li>
+            <li>Orlando, Estados Unidos.</li>
+            <li>Barcelona, España.</li>
+            <li>San Juan, Puerto Rico.</li>
+            <li>Samaná, República Dominicana.</li>
         </ol>
+
+        <p id="sin-resultados" class="sin-resultados" hidden>
+            No encontramos destinos con ese nombre.
+        </p>
 
         <p>
             Conoce más sobre el turismo dominicano
@@ -92,6 +114,9 @@
     <footer class="pie">
         <p>&copy; 2026 Visus Trip · Proyecto ISW-306 · UAPA</p>
     </footer>
+
+<!-- JavaScript externo (Moisés) -->
+<script src="js/app.js"></script>
 
 </body>
 </html>
