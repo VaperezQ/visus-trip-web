@@ -4,7 +4,7 @@ Fase 3 (Backend) - Visus Trip | ISW-306
 
 ## Aporte
 
-- `includes/auth.php`: función `requerirSesion()` que protege las páginas privadas. Si no hay sesión, redirige a `login.php`; también evita que el botón "Atrás" muestre una página privada después de cerrar sesión (`Cache-Control: no-store`). Desde una subcarpeta se usa `requerirSesion('../')`.
+- `includes/auth.php`: función `requerirSesion()` que protege las páginas privadas. Se ejecuta al incluir el archivo y deja listas las variables `$usuarioId` y `$usuarioNombre`. Si no hay sesión, redirige a `login.php`; también evita que el botón "Atrás" muestre una página privada después de cerrar sesión (`Cache-Control: no-store`). Desde una subcarpeta se usa `requerirSesion('../')`.
 - `panel.php`: panel del usuario. Muestra su nombre (`usuario_nombre`), cuántas alertas tiene y las tres alertas con fecha más cercana, con consultas preparadas (PDO) y datos escapados con `e()`.
 - `logout.php`: vacía `$_SESSION`, borra la cookie de sesión, destruye la sesión y redirige a `login.php?salida=1`, que muestra "Cerraste sesión correctamente."
 - `includes/funciones.php`: `iniciarSesion()` ahora usa una cookie `HttpOnly` y `SameSite=Lax`, y `session.use_strict_mode`.
@@ -12,8 +12,9 @@ Fase 3 (Backend) - Visus Trip | ISW-306
 ## Cómo usarlo en las páginas del CRUD (turnos 5 a 7)
 
 ```php
+$raiz = '../';
 require __DIR__ . '/../includes/auth.php';
-requerirSesion('../');
+// Desde aquí ya hay sesión y están definidos $usuarioId y $usuarioNombre.
 ```
 
 ## Pruebas

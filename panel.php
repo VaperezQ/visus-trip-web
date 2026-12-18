@@ -1,11 +1,8 @@
 <?php
 // Panel del usuario (Turno 4 - Cristian). Solo se puede ver con la sesion iniciada.
 require __DIR__ . '/includes/auth.php';
-requerirSesion();
 require __DIR__ . '/config/conexion.php';
 
-$usuarioId = (int) $_SESSION['usuario_id'];
-$nombre = $_SESSION['usuario_nombre'] ?? 'viajero';
 
 // Cantidad de alertas del usuario.
 $consulta = $pdo->prepare('SELECT COUNT(*) FROM alertas WHERE usuario_id = ?');
@@ -42,7 +39,7 @@ require __DIR__ . '/includes/encabezado.php';
 ?>
 <section class="registro">
     <p class="etiqueta">Panel de usuario</p>
-    <h1>Hola, <?= e($nombre) ?></h1>
+    <h1>Hola, <?= e($usuarioNombre !== '' ? $usuarioNombre : 'viajero') ?></h1>
     <p>Desde aquí puedes ver el resumen de tus alertas de viaje y administrarlas.</p>
 
     <div class="tarjeta">
