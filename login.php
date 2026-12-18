@@ -4,7 +4,7 @@ require __DIR__ . '/includes/funciones.php';
 iniciarSesion();
 
 if (!empty($_SESSION['usuario_id'])) {
-    redirigir('alertas/index.php');
+    redirigir('panel.php');
 }
 
 $usuario = '';
@@ -27,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Nuevo id de sesion para evitar la fijacion de sesion.
             session_regenerate_id(true);
             $_SESSION['usuario_id'] = (int) $encontrado['id'];
-            $_SESSION['nombre'] = $encontrado['nombre'];
-            redirigir('alertas/index.php');
+            $_SESSION['usuario_nombre'] = $encontrado['nombre'];
+            redirigir('panel.php');
         }
 
         // Mismo mensaje si falla el usuario o la clave, para no revelar cuál existe.
@@ -43,6 +43,10 @@ require __DIR__ . '/includes/encabezado.php';
     <p class="etiqueta">Acceso de usuarios</p>
     <h1>Iniciar sesión</h1>
     <p>Entra con tu usuario para ver y administrar tus alertas de viaje.</p>
+
+    <?php if (($_GET['salida'] ?? '') === '1'): ?>
+        <p class="confirmacion tarjeta" role="status">Cerraste sesión correctamente.</p>
+    <?php endif; ?>
 
     <form action="login.php" method="post" class="formulario tarjeta">
         <fieldset class="grupo">
