@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-20T03:15:37.779Z",
+  "total": 3,
+  "aprobadas": 3,
+  "fallidas": 0,
+  "resultados": [
+    {
+      "prueba": "26 - Logout mediante GET rechazado",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "27 - Logout sin CSRF rechazado",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "28 - Logout seguro mediante POST",
+      "estado": "APROBADA"
+    }
+  ]
+}

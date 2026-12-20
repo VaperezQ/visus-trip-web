@@ -1,0 +1,15 @@
+{
+  "name": "visustrip-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visus Trip - Fase 3 - Turno 8",
+  "scripts": {
+    "test": "node pruebas-visus.cjs && node pruebas-seguridad.cjs && node pruebas-logout.cjs",
+    "test:functional": "node pruebas-visus.cjs",
+    "test:security": "node pruebas-seguridad.cjs",
+    "test:logout": "node pruebas-logout.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

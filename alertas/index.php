@@ -18,7 +18,10 @@ $mensajes = [
     'editada'   => 'La alerta se actualizó correctamente.',
     'eliminada' => 'La alerta se eliminó correctamente.',
 ];
-$mensaje = $mensajes[$_GET['msg'] ?? ''] ?? '';
+$codigoMensaje = $_GET['msg'] ?? '';
+$mensaje = is_string($codigoMensaje) ?
+    ($mensajes[$codigoMensaje] ?? '') : '';
+$errorOperacion = $codigoMensaje === 'no_encontrada';
 
 $titulo = 'Mis alertas';
 require __DIR__ . '/../includes/encabezado.php';
@@ -32,6 +35,10 @@ require __DIR__ . '/../includes/encabezado.php';
 
     <?php if ($mensaje !== ''): ?>
         <p class="mensaje-exito" role="status"><?= e($mensaje) ?></p>
+    <?php endif; ?>
+
+    <?php if ($errorOperacion): ?>
+        <p class="mensaje-error" role="alert">No se pudo eliminar la alerta.</p>
     <?php endif; ?>
 
     <?php if (!$alertas): ?>
@@ -61,6 +68,7 @@ require __DIR__ . '/../includes/encabezado.php';
                                 <a href="editar.php?id=<?= (int) $alerta['id'] ?>" class="enlace-editar">Editar</a>
                                 <form method="post" action="eliminar.php"
                                       onsubmit="return confirm('¿Seguro que quieres eliminar esta alerta?');">
+                                    <?= campoCsrf() ?>
                                     <input type="hidden" name="id" value="<?= (int) $alerta['id'] ?>">
                                     <button type="submit" class="boton-eliminar">Eliminar</button>
                                 </form>
