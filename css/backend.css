@@ -1,0 +1,399 @@
+/* =========================================================
+   VISUS TRIP - FASE 3 - BACKEND
+   Turno 8 - Ricardo Burgos
+   Estilos, responsive y accesibilidad
+   ISW-306 - Grupo 1 - UAPA
+   ========================================================= */
+
+:root {
+    --backend-borde: #DCE5ED;
+    --backend-exito: #166534;
+    --backend-error: #B42318;
+    --backend-sombra: 0 8px 28px rgba(15, 59, 95, .08);
+}
+
+/* Estructura general */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido-backend {
+    flex: 1;
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.contenido-backend h1 {
+    color: var(--azul-oscuro);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    overflow-wrap: anywhere;
+}
+
+.contenido-backend .etiqueta {
+    color: var(--azul);
+}
+
+.contenido-backend .tarjeta {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--backend-borde);
+    border-radius: 16px;
+    box-shadow: var(--backend-sombra);
+}
+
+/* Login y panel de usuario */
+
+.contenido-backend .registro {
+    width: 100%;
+    max-width: 720px;
+    padding: 12px 0;
+}
+
+.contenido-backend fieldset {
+    min-width: 0;
+    border: 1px solid var(--backend-borde);
+    padding: 20px;
+}
+
+.contenido-backend .registro .tarjeta ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contenido-backend .registro .tarjeta li {
+    padding: 14px;
+    margin-bottom: 10px;
+    background: var(--fondo);
+    border-left: 4px solid var(--azul);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.contenido-backend .registro .tarjeta p > strong {
+    color: var(--azul-oscuro);
+    font-size: 1.3rem;
+}
+
+/* Cabecera del listado */
+
+.cabecera-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--backend-borde);
+}
+
+.cabecera-lista h1 {
+    margin: 0;
+}
+
+/* Tabla de alertas */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 24px;
+    border: 1px solid var(--backend-borde);
+    border-radius: 12px;
+}
+
+.tabla-alertas {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .92rem;
+}
+
+.tabla-alertas th {
+    padding: 16px;
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    font-weight: 600;
+}
+
+.tabla-alertas td {
+    padding: 16px;
+    border-bottom: 1px solid var(--backend-borde);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.tabla-alertas td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.tabla-alertas td:nth-child(5) {
+    max-width: 280px;
+}
+
+.tabla-alertas tbody tr:nth-child(even) {
+    background: var(--fondo);
+}
+
+.tabla-alertas tbody tr:hover {
+    background: #EAF2F8;
+}
+
+.tabla-alertas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Botones y acciones */
+
+.contenido-backend .boton,
+.enlace-editar,
+.boton-eliminar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contenido-backend .boton:hover {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+.acciones {
+    min-width: 110px;
+}
+
+.acciones form {
+    margin-top: 8px;
+}
+
+.enlace-editar,
+.boton-eliminar {
+    width: 100%;
+}
+
+.enlace-editar {
+    background: #E6F0F8;
+    color: var(--azul-oscuro);
+    border-color: #C8DCEB;
+}
+
+.enlace-editar:hover {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+.boton-eliminar {
+    background: #FEF2F2;
+    color: var(--backend-error);
+    border-color: #FECACA;
+}
+
+.boton-eliminar:hover {
+    background: var(--backend-error);
+    color: var(--blanco);
+}
+
+.contenido-backend .boton-secundario,
+.contenido-backend a[href="logout.php"].boton {
+    background: #E8EDF2;
+    color: var(--azul-oscuro);
+    border-color: var(--backend-borde);
+}
+
+/* Formularios de alertas */
+
+.contenido-backend > .tarjeta:has(.formulario-backend) {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.formulario-backend {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.formulario-backend label {
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.contenido-backend input:not([type="hidden"]),
+.contenido-backend select,
+.contenido-backend textarea {
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid #8495A6;
+    border-radius: 8px;
+    background: var(--blanco);
+}
+
+.contenido-backend textarea {
+    min-height: 100px;
+}
+
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--backend-borde);
+}
+
+/* Mensajes del sistema */
+
+.contenido-backend .mensaje-exito,
+.contenido-backend .confirmacion {
+    padding: 14px 18px;
+    margin: 18px 0;
+    background: #F0FDF4;
+    color: var(--backend-exito);
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid var(--backend-exito);
+    border-radius: 8px;
+}
+
+.contenido-backend .mensaje-error {
+    padding: 10px 12px;
+    background: #FEF2F2;
+    color: var(--backend-error);
+    border-left: 4px solid var(--backend-error);
+    border-radius: 6px;
+}
+
+.contenido-backend .sin-resultados {
+    padding: 24px;
+    background: var(--fondo);
+    border: 1px dashed var(--backend-borde);
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Accesibilidad */
+
+.contenido-backend :focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+.encabezado a:focus-visible {
+    outline: 3px solid var(--mango);
+    outline-offset: 4px;
+}
+
+/* Diseno adaptable */
+
+@media (max-width: 768px) {
+    .contenido-backend {
+        width: 94%;
+        padding: 24px 0;
+    }
+
+    .cabecera-lista {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado {
+        padding: 16px 5%;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .tabla-alertas th,
+    .tabla-alertas td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenido-backend .tarjeta {
+        padding: 16px;
+    }
+
+    .contenido-backend fieldset {
+        padding: 12px;
+    }
+
+    .acciones-formulario {
+        flex-direction: column;
+    }
+
+    .acciones-formulario .boton,
+    .cabecera-lista .boton,
+    .registro .tarjeta p > .boton {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contenido-backend *,
+    .contenido-backend *::before,
+    .contenido-backend *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Cierre de sesion seguro - Turno 8 */
+
+.formulario-logout {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.menu .boton-logout-menu {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.menu .boton-logout-menu:hover {
+    text-decoration: underline;
+}
+
+.menu .boton-logout-menu:focus-visible {
+    outline: 2px solid #ffad19;
+    outline-offset: 3px;
+}
+
+/* Ajuste de contraste del menu autenticado */
+
+.menu .boton-logout-menu {
+    color: #ffffff;
+}
+
+.menu .boton-logout-menu:hover {
+    color: #ffad19;
+}
+
+.menu .boton-logout-menu:focus-visible {
+    color: #ffffff;
+    outline: 2px solid #ffad19;
+}
