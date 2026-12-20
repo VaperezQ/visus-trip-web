@@ -19,7 +19,12 @@ $raiz = $raiz ?? '';
                 <li><a href="<?= $raiz ?>index.html">Inicio</a></li>
                 <?php if (!empty($_SESSION['usuario_id'])): ?>
                     <li><a href="<?= $raiz ?>alertas/index.php">Mis alertas</a></li>
-                    <li><a href="<?= $raiz ?>logout.php">Cerrar sesión</a></li>
+                    <li>
+                        <form method="post" action="<?= $raiz ?>logout.php" class="formulario-logout">
+                            <?= campoCsrf() ?>
+                            <button type="submit" class="boton-logout-menu">Cerrar sesión</button>
+                        </form>
+                    </li>
                 <?php else: ?>
                     <li><a href="<?= $raiz ?>login.php">Iniciar sesión</a></li>
                 <?php endif; ?>

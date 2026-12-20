@@ -11,8 +11,9 @@ $usuario = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $usuario = trim($_POST['usuario'] ?? '');
-    $clave = $_POST['clave'] ?? '';
+    verificarCsrf();
+    $usuario = textoPost('usuario');
+    $clave = is_string($_POST['clave'] ?? null) ? $_POST['clave'] : '';
 
     if ($usuario === '' || $clave === '') {
         $error = 'Escribe tu usuario y tu contraseña.';
@@ -26,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($encontrado && password_verify($clave, $encontrado['clave'])) {
             // Nuevo id de sesion para evitar la fijacion de sesion.
             session_regenerate_id(true);
+            unset($_SESSION['csrf_token']);
             $_SESSION['usuario_id'] = (int) $encontrado['id'];
             $_SESSION['usuario_nombre'] = $encontrado['nombre'];
             redirigir('panel.php');
@@ -49,6 +51,7 @@ require __DIR__ . '/includes/encabezado.php';
     <?php endif; ?>
 
     <form action="login.php" method="post" class="formulario tarjeta">
+        <?= campoCsrf() ?>
         <fieldset class="grupo">
             <legend>Tus datos de acceso</legend>
 

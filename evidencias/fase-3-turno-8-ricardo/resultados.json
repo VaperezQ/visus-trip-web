@@ -1,0 +1,66 @@
+{
+  "fecha": "2026-12-20T03:15:31.261Z",
+  "responsable": "Ricardo Burgos",
+  "fase": 3,
+  "turno": 8,
+  "navegador": "Google Chrome",
+  "total": 13,
+  "aprobadas": 13,
+  "fallidas": 0,
+  "marcadorPrueba": "QA-Ricardo-1797736526332",
+  "resultados": [
+    {
+      "prueba": "01 - Acceso sin sesion",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "02 - Credenciales incorrectas",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "03 - Inicio de sesion correcto",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "04 - Listado de alertas",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "05 - Validacion de campos obligatorios",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "06 - Creacion de alerta",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "07 - Edicion de alerta",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "08 - Cancelacion de eliminacion",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "09 - Eliminacion mediante POST",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "10 - Diseno responsivo",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "11 - Navegacion por teclado",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "12 - Cierre de sesion",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "13 - Consola sin errores",
+      "estado": "APROBADA"
+    }
+  ],
+  "erroresConsola": []
+}

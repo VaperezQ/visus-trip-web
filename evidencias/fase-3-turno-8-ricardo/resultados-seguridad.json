@@ -1,0 +1,60 @@
+{
+  "fecha": "2026-12-20T03:15:36.043Z",
+  "responsable": "Ricardo Burgos",
+  "fase": 3,
+  "turno": 8,
+  "total": 12,
+  "aprobadas": 12,
+  "fallidas": 0,
+  "limpiezaVerificada": true,
+  "resultados": [
+    {
+      "prueba": "14 - Login sin CSRF",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "15 - Creacion sin CSRF",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "16 - Edicion sin CSRF",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "17 - Eliminacion sin CSRF",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "18 - Token CSRF incorrecto",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "19 - Fecha inexistente",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "20 - Longitud excesiva",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "21 - Aislamiento del listado",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "22 - Edicion de alerta ajena",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "23 - Eliminacion de alerta ajena",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "24 - Inyeccion SQL en login",
+      "estado": "APROBADA"
+    },
+    {
+      "prueba": "25 - Neutralizacion de HTML y JavaScript",
+      "estado": "APROBADA"
+    }
+  ]
+}

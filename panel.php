@@ -66,7 +66,10 @@ require __DIR__ . '/includes/encabezado.php';
 
         <p>
             <a href="alertas/index.php" class="boton">Ir a mis alertas</a>
-            <a href="logout.php" class="boton">Cerrar sesión</a>
+            <form method="post" action="logout.php" class="formulario-logout">
+                <?= campoCsrf() ?>
+                <button type="submit" class="boton">Cerrar sesión</button>
+            </form>
         </p>
     </div>
 </section>

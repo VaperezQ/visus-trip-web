@@ -1,0 +1,66 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+
+<rect width="1200" height="760" fill="#f2f6f9"/>
+
+<rect width="1200" height="100" fill="#103a56"/>
+
+<g font-family="Arial, sans-serif">
+
+<text x="600" y="43" text-anchor="middle" font-size="30" font-weight="bold" fill="white">VISUS TRIP</text>
+<text x="600" y="76" text-anchor="middle" font-size="19" fill="#ffad19">Diagrama entidad-relación | Fase 3</text>
+
+<!-- Tabla usuarios -->
+
+<rect x="60" y="180" width="460" height="340" rx="12" fill="white" stroke="#103a56" stroke-width="2"/>
+<path d="M72 180 H508 Q520 180 520 192 V240 H60 V192 Q60 180 72 180" fill="#103a56"/>
+
+<text x="290" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="white">USUARIOS</text>
+
+<g font-size="18" fill="#17384c">
+<text x="85" y="280">PK</text><text x="135" y="280">id</text><text x="320" y="280">INT</text>
+<text x="135" y="325">nombre</text><text x="320" y="325">VARCHAR(100)</text>
+<text x="85" y="370">UQ</text><text x="135" y="370">usuario</text><text x="320" y="370">VARCHAR(50)</text>
+<text x="135" y="415">clave</text><text x="320" y="415">VARCHAR(255)</text>
+<text x="135" y="460">creado_en</text><text x="320" y="460">TIMESTAMP</text>
+</g>
+
+<!-- Tabla alertas -->
+
+<rect x="680" y="180" width="460" height="460" rx="12" fill="white" stroke="#103a56" stroke-width="2"/>
+<path d="M692 180 H1128 Q1140 180 1140 192 V240 H680 V192 Q680 180 692 180" fill="#103a56"/>
+
+<text x="910" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="white">ALERTAS</text>
+
+<g font-size="18" fill="#17384c">
+<text x="705" y="280">PK</text><text x="755" y="280">id</text><text x="955" y="280">INT</text>
+<text x="705" y="325">FK</text><text x="755" y="325">usuario_id</text><text x="955" y="325">INT</text>
+<text x="755" y="370">origen</text><text x="955" y="370">VARCHAR(60)</text>
+<text x="755" y="415">destino</text><text x="955" y="415">VARCHAR(100)</text>
+<text x="755" y="460">fecha</text><text x="955" y="460">DATE</text>
+<text x="755" y="505">tipo</text><text x="955" y="505">VARCHAR(20)</text>
+<text x="755" y="550">comentarios</text><text x="955" y="550">TEXT</text>
+<text x="755" y="595">creado_en</text><text x="955" y="595">TIMESTAMP</text>
+</g>
+
+<!-- Relación uno a muchos -->
+
+<path d="M520 280 H600 V325 H680" fill="none" stroke="#e99b12" stroke-width="4"/>
+
+<text x="535" y="265" font-size="21" font-weight="bold" fill="#103a56">1</text>
+<text x="655" y="308" font-size="21" font-weight="bold" fill="#103a56">N</text>
+
+<rect x="60" y="550" width="460" height="90" rx="10" fill="#e4edf4"/>
+
+<text x="80" y="580" font-size="17" font-weight="bold" fill="#103a56">Relación: uno a muchos (1:N)</text>
+<text x="80" y="605" font-size="15" fill="#103a56">Un usuario puede tener múltiples alertas.</text>
+<text x="80" y="626" font-size="15" fill="#103a56">Integridad referencial: ON DELETE CASCADE.</text>
+
+<text x="600" y="674" text-anchor="middle" font-size="15" fill="#103a56">PK: clave primaria | FK: clave foránea | UQ: valor único</text>
+
+<rect y="700" width="1200" height="60" fill="#103a56"/>
+
+<text x="600" y="725" text-anchor="middle" font-size="16" fill="white">Ricardo Burgos | Turno 8 | Grupo 1 | ISW-306</text>
+<text x="600" y="746" text-anchor="middle" font-size="14" fill="#ffad19">Universidad Abierta para Adultos (UAPA)</text>
+
+</g>
+</svg>

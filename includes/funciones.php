@@ -26,3 +26,58 @@ function iniciarSesion()
         session_start();
     }
 }
+
+
+// Seguridad adicional - Turno 8 - Ricardo Burgos.
+function tokenCsrf()
+{
+    iniciarSesion();
+
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['csrf_token'];
+}
+
+function campoCsrf()
+{
+    return '<input type="hidden" name="csrf_token" value="' .
+        e(tokenCsrf()) . '">';
+}
+
+function verificarCsrf()
+{
+    iniciarSesion();
+
+    $token = $_POST['csrf_token'] ?? null;
+    $esperado = $_SESSION['csrf_token'] ?? null;
+
+    if (!is_string($token) ||
+        !is_string($esperado) ||
+        !hash_equals($esperado, $token)) {
+
+        http_response_code(403);
+        exit('Solicitud no autorizada. Recarga la pagina.');
+    }
+}
+
+function fechaValida($fecha)
+{
+    if ($fecha === '') {
+        return true;
+    }
+
+    $objeto = DateTime::createFromFormat('!Y-m-d', $fecha);
+
+    return $objeto !== false &&
+        $objeto->format('Y-m-d') === $fecha &&
+        (int) $objeto->format('Y') >= 1000;
+}
+
+function textoPost($campo)
+{
+    $valor = $_POST[$campo] ?? '';
+
+    return is_string($valor) ? trim($valor) : '';
+}

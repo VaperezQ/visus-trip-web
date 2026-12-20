@@ -3,6 +3,15 @@
 require __DIR__ . '/includes/funciones.php';
 iniciarSesion();
 
+// Proteccion del cierre de sesion - Turno 8.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    http_response_code(405);
+    exit('Metodo no permitido.');
+}
+
+verificarCsrf();
+
 // Borra los datos de la sesion en el servidor.
 $_SESSION = [];
 
