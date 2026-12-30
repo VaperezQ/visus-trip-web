@@ -1,0 +1,21 @@
+{
+  "name": "visus-trip-express",
+  "version": "1.0.0",
+  "description": "CRUD de alertas de viaje de Visus Trip con Express",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.27.0"
+  }
+}
